@@ -1,0 +1,921 @@
+<!DOCTYPE html><html lang="ko"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KDT 미리보기 · cases.html</title><script>window.KDT_CONFIG={"pages": {"home": "index.html", "about": "about.html", "service": "service.html", "cases": "cases.html", "enterprise": "enterprise.html", "ransomware": "ransomware.html", "remote": "remote.html", "contact": "contact.html"}, "images": {"hero-bg": "assets/a2a89c9855.jpg", "hero-video": "assets/ec7df710d6.mp4", "hero-3d": "assets/205114566f.jpg", "hero-bg-b": "assets/4da13c1855.webp", "hq-store": "assets/7230afb6f9.webp", "hq-desk": "assets/4da13c1855.webp", "hq-sign": "assets/d17197824a.webp", "hero-video-a": "assets/512b27d78c.mp4", "lab-board": "assets/a676512693.jpg", "lab-phone": "assets/df974d57a2.jpg", "case-microsd": "assets/3aea60c3a4.jpg", "case-microsd-2": "assets/bbbac27276.jpg", "case-sd": "assets/97176fa6f5.jpg", "case-sd-2": "assets/f6a9fd608a.jpg", "case-kakao": "assets/df974d57a2.jpg"}};</script><!--
+==========================================================================
+ 한국데이터복구기술 KDT · 공통 코드 (위드웹 제작)
+ 넣는 곳: 아임웹 관리자 > 환경설정 > SEO·코드 삽입 > "Header 코드" (사이트 전체 공통)
+ 역할: 폰트, 색, 공통 부품 스타일, 연락처 일괄 관리, 스크롤 등장 효과
+--------------------------------------------------------------------------
+ ★ 설정 영역: 전화번호, 링크, 이미지 주소는 여기 KDT_CONFIG 한 곳만 고치면
+   모든 페이지에 한 번에 반영됩니다.
+   이미지는 아임웹에 업로드한 뒤 이미지 주소를 복사해서 images 항목에 붙여 넣으세요.
+   비워 두면 이미지 대신 깔끔한 기본 그래픽이 보입니다.
+==========================================================================
+-->
+<script>
+window.KDT_CONFIG = Object.assign({
+  phone: '1670-7991',                 // KDT 대표번호(일반 복구 상담)
+  emergency: '010-6783-0972',         // 랜섬웨어·긴급 24시간
+  hqPhone: '010-4995-0972',           // 대구 본사
+  email: '115727@naver.com',
+  kakao: 'http://pf.kakao.com/_UxlDuT',          // 카카오톡 채널
+  cafe: 'https://cafe.naver.com/sofesa',          // 네이버카페
+  remote: '',                         // 원격지원 서비스 주소. 비우면 버튼이 '원격 복구' 페이지로 연결
+  remoteFile: '',                     // 원격지원 파일(팀뷰어 QS 15) 다운로드 주소. 아임웹에 파일을 올리고 주소를 붙여 넣기. 비우면 팀뷰어 공식 다운로드 페이지
+  hqAddress: '대구 수성구 지범로 69-3',
+  naverMap: 'https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EC%A7%80%EB%B2%94%EB%A1%9C%2069-3',
+  kakaoMap: 'https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EC%A7%80%EB%B2%94%EB%A1%9C%2069-3',
+  pages: {                            // 아임웹 페이지 주소(메뉴 URL과 똑같이)
+    home: '/', about: '/about', service: '/service', cases: '/cases', enterprise: '/enterprise', ransomware: '/ransomware', remote: '/remote', contact: '/contact'
+  },
+  images: {                           // 아임웹 업로드 이미지 주소
+    logo: '',                         // 로고 파일(비우면 코드 로고 사용)
+    'lab-board': '',                  // 분해한 스마트폰 기판 사진  (수집자료 05/8.jpg)
+    'lab-phone': '',                  // (예비) 입고된 스마트폰 사진  (수집자료 05/1.jpg)
+    'case-microsd': '',               // MicroSD 리더기 연결 사진     (수집자료 02/3.jpg)
+    'case-microsd-2': '',             // MicroSD 작업 사진 2          (수집자료 02/9.jpg 복구 결과 화면)
+    'case-sd': '',                    // SD카드 앞뒷면 사진           (수집자료 03/2.jpg)
+    'case-sd-2': '',                  // SD카드 작업 사진 2           (수집자료 03/14.jpg 복구 결과 화면)
+    'case-kakao': '',                 // 카카오톡 복구 입고 폰 사진    (수집자료 05/6.jpg)
+    'hq-store': '',                   // 대구 본사 매장 외관 실사 (수집자료 00/kdt_실사_매장외관.webp)
+    'hq-desk': '',                    // 대구 본사 접수 데스크 실사 (수집자료 00/kdt_실사_접수데스크.webp)
+    'hq-sign': '',                    // 본사 간판·사업자등록증 실사 (수집자료 00/kdt_실사_간판증서.webp)
+    'hero-bg-b': '',                  // 시안 B 히어로 배경(흐리게 처리됨). 지금은 접수 데스크 실사
+    'hero-bg': '',                    // 홈 첫 화면 배경 사진(가로 1920px 이상, 지금은 수집자료 00/hero_kdt_clean.jpg)
+    'hero-video': '',                 // (선택) 시안 C 아치 사진 자리에 넣을 동영상 mp4 주소. 비워 두면 사진이 은은하게 움직입니다
+    'hero-video-a': '',               // (선택) 시안 A 히어로 전체 배경 동영상 mp4 주소. 비워 두면 사진 배경
+    'hero-3d': '',                    // 시안 B 히어로 오른쪽 3D 하드디스크 이미지(정사각, 흰 배경. 지금은 수집자료 00/hero_b_3d.jpg)
+    'lab-bench': ''                   // 복구실·클린벤치 작업 사진(새로 촬영 권장)
+  }
+}, window.KDT_CONFIG || {});
+document.documentElement.classList.add('kdt-js');
+</script>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Serif+KR:wght@300;400;500&display=swap">
+
+<style>
+/* ================= 디자인 토큰 ================= */
+.kdt{
+  --kdt-ink:#0B1533;        /* 다크 배경(로고 블루를 어둡게) */
+  --kdt-ink-2:#14214A;
+  --kdt-blue:#1F3E9C;       /* 메인: KDT 로고 블루 */
+  --kdt-blue-2:#3558D6;     /* 메인 밝은 단계(링크·호버) */
+  --kdt-blue-soft:#EAF0FF;
+  --kdt-sky:#8FA8FF;        /* 다크 배경 위 강조 글자 */
+  --kdt-signal:#FF6A2B;     /* 포인트: 긴급·주의·주요 버튼에만 */
+  --kdt-bg:#F4F6FB;         /* 옅은 섹션 배경 */
+  --kdt-line:#DCE2EF;
+  --kdt-text:#121826;
+  --kdt-sub:#4A5468;
+  --kdt-mute:#7A8499;
+  --kdt-radius:14px;
+  --kdt-max:1200px;
+  --kdt-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color:var(--kdt-text); line-height:1.65; word-break:keep-all; -webkit-font-smoothing:antialiased;
+}
+.kdt *,.kdt *::before,.kdt *::after{box-sizing:border-box}
+.kdt img{max-width:100%;display:block}
+.kdt a{color:inherit;text-decoration:none}
+.kdt h1,.kdt h2,.kdt h3,.kdt h4,.kdt p,.kdt ul,.kdt ol,.kdt figure,.kdt dl,.kdt dd{margin:0;padding:0}
+.kdt ul,.kdt ol{list-style:none}
+.kdt button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ================= 레이아웃 ================= */
+.kdt-wrap{max-width:var(--kdt-max);margin:0 auto;padding:0 24px}
+.kdt-sec{padding:128px 0}
+.kdt-sec--tight{padding:96px 0}
+.kdt-sec--soft{background:var(--kdt-bg)}
+.kdt-sec--dark{background:var(--kdt-ink);color:#E6EBF7}
+.kdt-sec--dark .kdt-sub-text{color:#A9B4CF}
+
+/* 영문 라벨 + 한글 제목 */
+.kdt-label{display:inline-flex;align-items:center;gap:10px;font-family:var(--kdt-mono);font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--kdt-blue)}
+.kdt-label::before{content:"";width:8px;height:8px;background:currentColor;transform:rotate(45deg)}
+.kdt-sec--dark .kdt-label{color:var(--kdt-sky)}
+.kdt-h2{margin-top:16px;font-size:clamp(28px,3.4vw,44px);line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.kdt-h2 em{font-style:normal;color:var(--kdt-blue)}
+.kdt-sec--dark .kdt-h2 em{color:var(--kdt-sky)}
+.kdt-lead{margin-top:18px;font-size:17px;color:var(--kdt-sub);max-width:640px}
+.kdt-sec--dark .kdt-lead{color:#A9B4CF}
+.kdt-head{margin-bottom:56px}
+.kdt-head--center{text-align:center}
+.kdt-head--center .kdt-lead{margin-left:auto;margin-right:auto}
+
+/* 버튼 */
+.kdt-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border-radius:999px;font-size:16px;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.kdt-btn:hover{transform:translateY(-2px)}
+.kdt-btn--signal{background:var(--kdt-signal);color:#fff;box-shadow:0 10px 24px -10px rgba(255,106,43,.7)}
+.kdt-btn--blue{background:var(--kdt-blue);color:#fff}
+.kdt-btn--blue:hover{background:var(--kdt-blue-2)}
+.kdt-btn--line{border:1.5px solid var(--kdt-line);background:#fff;color:var(--kdt-text)}
+.kdt-sec--dark .kdt-btn--line,.kdt-dark .kdt-btn--line,.kdt-hero .kdt-btn--line,.kdt-end .kdt-btn--line,.kdt-pagehead .kdt-btn--line,.kdt-diag-r .kdt-btn--line{border-color:rgba(255,255,255,.28);background:transparent;color:#fff}
+.kdt-btn svg{width:20px;height:20px;flex:none}
+.kdt-btn small{font-family:var(--kdt-mono);font-weight:700;font-size:15px;letter-spacing:.02em}
+
+/* 카드 */
+.kdt-card{background:#fff;border:1px solid var(--kdt-line);border-radius:var(--kdt-radius);padding:32px}
+.kdt-mono{font-family:var(--kdt-mono)}
+.kdt-chip{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12.5px;font-weight:700;background:var(--kdt-blue-soft);color:var(--kdt-blue)}
+.kdt-chip--signal{background:#FFF0E8;color:#D2481A}
+
+/* 이미지 자리(이미지가 없으면 그래픽으로 대체) */
+.kdt-photo{position:relative;overflow:hidden;border-radius:var(--kdt-radius);background:
+  linear-gradient(135deg,#1A2B63,#0B1533);aspect-ratio:4/3}
+.kdt-photo img{width:100%;height:100%;object-fit:cover}
+.kdt-photo.is-empty img{display:none}
+.kdt-photo.is-empty::after{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(143,168,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(143,168,255,.16) 1px,transparent 1px);background-size:28px 28px}
+.kdt-photo.is-empty::before{content:"KDT LAB";position:absolute;left:20px;bottom:16px;z-index:1;font-family:var(--kdt-mono);font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+
+/* 서브페이지 상단 */
+.kdt-pagehead{position:relative;background:var(--kdt-ink);color:#fff;padding:120px 0 88px;overflow:hidden}
+.kdt-pagehead::after{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(143,168,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(143,168,255,.08) 1px,transparent 1px);background-size:40px 40px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
+.kdt-pagehead .kdt-wrap{position:relative;z-index:1}
+.kdt-pagehead .kdt-label{color:var(--kdt-sky)}
+.kdt-pagehead h1{margin-top:18px;font-size:clamp(32px,4.4vw,54px);line-height:1.25;font-weight:800;letter-spacing:-.025em}
+.kdt-pagehead p{margin-top:18px;max-width:620px;font-size:17px;color:#B5C0DA}
+.kdt-crumb{margin-top:34px;display:flex;gap:8px;font-family:var(--kdt-mono);font-size:12.5px;color:#7F8CB0}
+.kdt-crumb a:hover{color:#fff}
+
+/* 하위 메뉴(페이지 안 바로가기) */
+/* 헤더가 화면 위에 고정되면 그 높이만큼 아래에 붙습니다. 헤더를 고정하지 않으면 --kdt-stick-top 을 0px 로 바꾸세요. */
+.kdt{--kdt-stick-top:76px}
+@media (max-width:768px){.kdt{--kdt-stick-top:64px}}
+.kdt-subnav{position:sticky;top:var(--kdt-stick-top);z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--kdt-line)}
+.kdt-subnav ul{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.kdt-subnav ul::-webkit-scrollbar{display:none}
+.kdt-subnav a{display:block;padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600;color:var(--kdt-sub);white-space:nowrap}
+.kdt-subnav a:hover,.kdt-subnav a.is-on{background:var(--kdt-blue-soft);color:var(--kdt-blue)}
+
+/* 아코디언(FAQ) */
+.kdt-faq{border-top:1px solid var(--kdt-line)}
+.kdt-faq details{border-bottom:1px solid var(--kdt-line)}
+.kdt-faq summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:flex-start;padding:26px 4px;font-size:18px;font-weight:700}
+.kdt-faq summary::-webkit-details-marker{display:none}
+.kdt-faq summary::before{content:"Q";font-family:var(--kdt-mono);color:var(--kdt-blue);flex:none}
+.kdt-faq summary::after{content:"";margin-left:auto;flex:none;width:12px;height:12px;margin-top:7px;border-right:2px solid var(--kdt-mute);border-bottom:2px solid var(--kdt-mute);transform:rotate(45deg);transition:transform .2s}
+.kdt-faq details[open] summary::after{transform:rotate(-135deg)}
+.kdt-faq .kdt-faq-a{padding:0 40px 28px 34px;color:var(--kdt-sub);font-size:16px}
+
+/* 표 */
+.kdt-table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff}
+.kdt-table th,.kdt-table td{padding:15px 16px;border-bottom:1px solid var(--kdt-line);text-align:left;vertical-align:top}
+.kdt-table thead th{background:var(--kdt-ink);color:#fff;font-weight:700;font-size:14.5px}
+.kdt-table td.kdt-price{font-family:var(--kdt-mono);font-weight:700;color:var(--kdt-blue);white-space:nowrap}
+.kdt-table-scroll{overflow-x:auto;border-radius:var(--kdt-radius);border:1px solid var(--kdt-line)}
+
+/* 그리드 안의 표·긴 글자가 화면 밖으로 넘치지 않게 */
+.kdt-svc>*,.kdt-lab>*,.kdt-intro>*,.kdt-hq>*,.kdt-net>*,.kdt-diag>*,.kdt-partner>*,.kdt-hero-in>*,.kdt-file>*{min-width:0}
+
+/* 스크롤 등장 효과 */
+.kdt-js .kdt-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.kdt-js .kdt-reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.kdt-js .kdt-reveal{opacity:1;transform:none;transition:none}}
+
+/* 반응형 */
+@media (max-width:1024px){.kdt-sec{padding:96px 0}.kdt-head{margin-bottom:44px}}
+@media (max-width:768px){
+  .kdt-wrap{padding:0 20px}
+  .kdt-sec{padding:72px 0}.kdt-sec--tight{padding:64px 0}
+  .kdt-lead{font-size:16px}
+  .kdt-btn{height:52px;font-size:15px;padding:0 22px}
+  .kdt-card{padding:24px}
+  .kdt-pagehead{padding:88px 0 64px}
+  .kdt-faq summary{font-size:16px;padding:22px 2px}
+  .kdt-faq .kdt-faq-a{padding:0 8px 22px 30px;font-size:15px}
+}
+</style>
+
+<!-- ================================================================
+     고급 스타일 레이어 (Depth & Premium)
+     - 각 페이지 코드보다 우선 적용되도록 :root 를 앞에 붙였습니다.
+     - 레이아웃(칸 나눔)은 건드리지 않고 색·깊이·질감·글자만 바꿉니다.
+     - 이 <style> 블록을 통째로 지우면 이전 디자인으로 돌아갑니다.
+================================================================= -->
+<style>
+.kdt{
+  --kdt-ink:#070D1F; --kdt-ink-2:#0D1833; --kdt-blue:#2147C4; --kdt-blue-2:#3A63F0; --kdt-sky:#9DB4FF;
+  --kdt-signal:#F2612A; --kdt-bg:#F2F5FA; --kdt-line:rgba(14,28,66,.09); --kdt-sub:#525B70; --kdt-radius:20px;
+  --kdt-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(10,20,50,.04),0 10px 30px -12px rgba(10,20,50,.10),0 40px 80px -40px rgba(10,20,50,.22);
+  --kdt-shadow-hi:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(10,20,50,.05),0 18px 40px -14px rgba(10,20,50,.16),0 60px 100px -40px rgba(20,40,110,.32);
+  --kdt-glass:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  --kdt-glass-line:rgba(190,205,255,.13);
+  --kdt-dark-bg:radial-gradient(900px 520px at 12% -8%,rgba(58,99,240,.30),transparent 62%),radial-gradient(760px 460px at 100% 105%,rgba(120,150,255,.14),transparent 60%),linear-gradient(180deg,#0A1430 0%,#060B1B 100%);
+  --kdt-grid:linear-gradient(rgba(157,180,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(157,180,255,.055) 1px,transparent 1px);
+}
+
+/* ---------- 글자: 크고 대비 있게 ---------- */
+:root .kdt-h2{font-size:clamp(30px,3.4vw,52px);line-height:1.16;font-weight:700;letter-spacing:-.038em}
+:root .kdt-h2 em,:root .kdt-pagehead h1 em{background:linear-gradient(100deg,var(--kdt-blue) 0%,#5B7DFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root .kdt-sec--dark .kdt-h2 em,:root .kdt-end h2 em,:root .kdt-pagehead h1 em{background-image:linear-gradient(100deg,#C9D6FF 0%,#7F9CFF 100%)}
+:root .kdt-lead{font-size:18px;line-height:1.8;color:var(--kdt-sub);max-width:660px}
+:root .kdt-sec--dark .kdt-lead{color:#9EABCB}
+:root .kdt-label{gap:14px;font-size:11.5px;letter-spacing:.26em;color:#5D74C9}
+:root .kdt-label::before{width:28px;height:1px;transform:none;background:linear-gradient(90deg,transparent,currentColor)}
+:root .kdt-sec--dark .kdt-label,:root .kdt-hero .kdt-label,:root .kdt-pagehead .kdt-label,:root .kdt-end .kdt-label{color:#8EA6F5}
+:root .kdt-head{margin-bottom:72px}
+
+/* ---------- 섹션 배경: 평면 대신 빛과 결 ---------- */
+:root .kdt-sec{padding:152px 0}
+:root .kdt-sec:not(.kdt-sec--soft):not(.kdt-sec--dark):not(.kdt-end){background:radial-gradient(1100px 520px at 88% -12%,rgba(58,99,240,.07),transparent 62%),#fff}
+:root .kdt-sec--soft{background:radial-gradient(900px 480px at 0% 0%,rgba(58,99,240,.07),transparent 60%),linear-gradient(180deg,#F5F7FC 0%,#EDF1F8 100%);border-top:1px solid rgba(14,28,66,.05)}
+:root .kdt-sec--dark,:root .kdt-end,:root .kdt-pagehead{background:var(--kdt-grid),var(--kdt-dark-bg);background-size:44px 44px,44px 44px,auto}
+:root .kdt-sec--dark{color:#DDE4F5}
+
+/* ---------- 헤더: 유리 질감 (메뉴 고정 위치를 깨지 않게 가상요소로) ---------- */
+:root .kdt-hd{background:transparent;border-bottom:1px solid rgba(14,28,66,.07)}
+:root .kdt-hd::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px)}
+:root .kdt-gnb a{font-weight:600;font-size:15.5px;color:#2B3346}
+:root .kdt-gnb a:hover{background:rgba(33,71,196,.06)}
+:root .kdt-hd-tel{background:linear-gradient(180deg,#14214A,#070D1F);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px -12px rgba(7,13,31,.7)}
+:root .kdt-hd-tel i{background:linear-gradient(180deg,#5B7DFF,#2147C4)}
+
+/* ---------- 버튼 ---------- */
+:root .kdt-btn{height:58px;padding:0 28px;border-radius:14px;font-weight:700;letter-spacing:-.01em}
+:root .kdt-btn--signal{background:linear-gradient(180deg,#FF7C45 0%,#EE561C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 2px rgba(120,30,0,.3),0 16px 34px -14px rgba(242,97,42,.75)}
+:root .kdt-btn--blue{background:linear-gradient(180deg,#3A63F0,#1E3FB0);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 34px -16px rgba(33,71,196,.8)}
+:root .kdt-btn--line{border:1px solid rgba(14,28,66,.14);background:rgba(255,255,255,.7);box-shadow:0 1px 2px rgba(10,20,50,.05)}
+:root .kdt-sec--dark .kdt-btn--line,:root .kdt-hero .kdt-btn--line,:root .kdt-end .kdt-btn--line,:root .kdt-pagehead .kdt-btn--line,:root .kdt-diag-r .kdt-btn--line,:root .kdt-band .kdt-btn--line{border:1px solid rgba(200,212,255,.22);background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);color:#fff}
+:root .kdt-btn:hover{transform:translateY(-2px)}
+
+/* ---------- 밝은 카드: 얇은 선 + 겹친 그림자 ---------- */
+:root .kdt-card,:root .kdt-diag-q,:root .kdt-flow li,:root .kdt-media a,:root .kdt-case,:root .kdt-net-call,:root .kdt-region,
+:root .kdt-rule,:root .kdt-file,:root .kdt-way,:root .kdt-br,:root .kdt-aid-no,:root .kdt-values li{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FAFBFE 100%);border:1px solid var(--kdt-line);border-radius:22px;box-shadow:var(--kdt-shadow)}
+:root .kdt-media a,:root .kdt-case,:root .kdt-region,:root .kdt-br,:root .kdt-way,:root .kdt-flow li{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+:root .kdt-media a:hover,:root .kdt-case:hover,:root .kdt-region:hover,:root .kdt-br:hover,:root .kdt-way:hover,:root .kdt-flow li:hover{transform:translateY(-6px);box-shadow:var(--kdt-shadow-hi);border-color:rgba(33,71,196,.22)}
+:root .kdt-flow li.is-key{border-color:rgba(33,71,196,.35);box-shadow:var(--kdt-shadow-hi)}
+:root .kdt-br.is-hq{border-color:rgba(33,71,196,.35)}
+:root .kdt-media svg{width:44px;height:44px;padding:9px;border-radius:12px;color:var(--kdt-blue);background:linear-gradient(180deg,#EEF2FF,#E1E8FF);box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(33,71,196,.5)}
+:root .kdt-sym li,:root .kdt-pack li{background:#fff;border:1px solid var(--kdt-line);box-shadow:0 1px 2px rgba(10,20,50,.04)}
+:root .kdt-sec--soft .kdt-sym li{background:#fff}
+
+/* ---------- 어두운 카드: 깊이 + 안쪽 빛 ---------- */
+:root .kdt-aid-yes,:root .kdt-diag-r,:root .kdt-way.is-main,:root .kdt-region.is-hq,:root .kdt-clean,:root .kdt-file-res{
+  background:radial-gradient(420px 260px at 100% 0%,rgba(91,125,255,.32),transparent 65%),linear-gradient(160deg,#13204A 0%,#070D1F 70%);
+  border:1px solid rgba(160,180,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -28px rgba(7,13,31,.75),0 60px 120px -60px rgba(33,71,196,.5)}
+:root .kdt-region.is-hq,:root .kdt-way.is-main{border-color:rgba(160,180,255,.14)}
+
+/* ---------- 어두운 섹션 안의 유리 카드 ---------- */
+  background:var(--kdt-glass);border:1px solid var(--kdt-glass-line);border-radius:20px;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 40px 80px -40px rgba(0,0,0,.7)}
+:root .kdt-eq-g li{background:rgba(157,180,255,.08);border:1px solid rgba(157,180,255,.12)}
+
+/* ---------- 주황은 긴급·주요 버튼에만 ---------- */
+:root .kdt-aid-no{border-color:var(--kdt-line)}
+:root .kdt-aid-no h3 i{background:linear-gradient(180deg,#FF7C45,#E2521A);box-shadow:0 8px 18px -8px rgba(242,97,42,.7)}
+:root .kdt-aid-yes h3 i{background:linear-gradient(180deg,#5B7DFF,#2147C4)}
+:root .kdt-aid-no li::before{background:#1A2547}
+:root .kdt-res-do li::before{background:var(--kdt-sky)}
+:root .kdt-chip--signal{background:#F6F1EE;color:#B4441A}
+:root .kdt-chip{border-radius:8px;background:rgba(33,71,196,.07)}
+:root .kdt-ransom-alert{background:linear-gradient(180deg,#FFF8F4,#FFF2EA);border:1px solid rgba(242,97,42,.18)}
+:root .kdt-opt{border:1px solid var(--kdt-line);border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(10,20,50,.04)}
+:root .kdt-opt[aria-pressed="true"]{border-color:rgba(33,71,196,.45);background:linear-gradient(180deg,#F3F6FF,#E9EEFF);box-shadow:inset 0 0 0 1px rgba(33,71,196,.25),0 8px 20px -12px rgba(33,71,196,.5)}
+
+/* ---------- 히어로: 깊이 있는 무대 ---------- */
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),-30px 50px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(157,180,255,.06),0 0 120px -20px rgba(70,110,255,.45);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- 서브페이지 상단 ---------- */
+:root .kdt-pagehead{padding:150px 0 110px}
+:root .kdt-pagehead h1{font-size:clamp(36px,5vw,68px);line-height:1.12;font-weight:700;letter-spacing:-.042em}
+:root .kdt-subnav{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(170%) blur(16px);backdrop-filter:saturate(170%) blur(16px);border-bottom:1px solid var(--kdt-line)}
+:root .kdt-subnav a{border-radius:10px;font-weight:600}
+:root .kdt-subnav a.is-on{background:#0D1833;color:#fff}
+
+/* ---------- 표 ---------- */
+:root .kdt-table-scroll{border-radius:20px;border:1px solid var(--kdt-line);box-shadow:var(--kdt-shadow)}
+:root .kdt-table thead th{background:linear-gradient(180deg,#13204A,#070D1F);font-weight:600;letter-spacing:.01em}
+:root .kdt-table tbody tr{transition:background .2s}
+:root .kdt-table tbody tr:hover{background:#F6F8FD}
+
+/* ---------- FAQ ---------- */
+:root .kdt-faq{border-top:1px solid var(--kdt-line)}
+:root .kdt-faq summary{font-weight:600}
+
+/* ---------- 마무리 띠 ---------- */
+:root .kdt-band{background:radial-gradient(700px 300px at 85% 0%,rgba(157,180,255,.35),transparent 65%),linear-gradient(120deg,#1E3FB0 0%,#2147C4 45%,#122A80 100%)}
+
+/* ---------- 플로팅 버튼: 장난감 같은 색 대신 단정한 도크 ---------- */
+:root .kdt-float a{border-radius:16px;font-weight:600;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root .kdt-float .kdt-f-tel{background:linear-gradient(180deg,#FF7C45,#EE561C);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 36px -16px rgba(242,97,42,.8)}
+:root .kdt-float .kdt-f-kakao{background:rgba(255,255,255,.92);color:#1B1F2E;border:1px solid var(--kdt-line);box-shadow:0 18px 36px -18px rgba(10,20,50,.45)}
+:root .kdt-float .kdt-f-kakao svg{color:#1B1F2E;background:#FEE500;border-radius:50%;padding:4px;width:26px;height:26px}
+:root .kdt-float .kdt-f-diag{background:linear-gradient(180deg,#14214A,#070D1F);border:1px solid rgba(160,180,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 36px -16px rgba(7,13,31,.8)}
+:root .kdt-ft{background:var(--kdt-grid),linear-gradient(180deg,#060B1B,#03060F);background-size:44px 44px,44px 44px,auto}
+
+/* ---------- 사진: 안쪽 테두리 + 비네팅 ---------- */
+:root .kdt-photo{border-radius:20px}
+:root .kdt-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -80px 100px -60px rgba(7,13,31,.55);pointer-events:none}
+:root .kdt-photo.is-empty::after{background-image:linear-gradient(rgba(143,168,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(143,168,255,.16) 1px,transparent 1px);background-size:28px 28px}
+
+/* ---------- 등장 효과: 흐림에서 선명하게 ---------- */
+.kdt-js .kdt-reveal{filter:blur(8px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s cubic-bezier(.2,.7,.2,1)}
+.kdt-js .kdt-reveal.is-in{filter:none}
+
+@media (max-width:1024px){
+  :root .kdt-sec{padding:112px 0}
+}
+@media (max-width:768px){
+  :root .kdt-sec{padding:84px 0}
+  :root .kdt-head{margin-bottom:44px}
+  :root .kdt-lead{font-size:16px}
+  :root .kdt-btn{height:54px;border-radius:12px}
+  :root .kdt-pagehead{padding:100px 0 72px}
+  :root .kdt-float{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  :root .kdt-float a{border-radius:14px;box-shadow:none}
+  :root .kdt-float .kdt-f-kakao{background:#F3F5FA}
+}
+@media (prefers-reduced-motion:reduce){.kdt-js .kdt-reveal{filter:none}}
+</style>
+
+<!-- ================================================================
+     에디토리얼 레이어 (히어로와 같은 톤으로 전체 통일)
+     - 명조 제목 · 남색/아이보리 · 각진 버튼 · 얇은 선 · 어두운 섹션에 반투명 사진
+     - 이 <style> 블록을 지우면 바로 위 '고급 스타일 레이어' 상태로 돌아갑니다.
+================================================================= -->
+<style>
+.kdt{
+  --kdt-serif:'Noto Serif KR','Nanum Myeongjo',serif;
+  --kdt-paper:#F7F6F2; --kdt-paper-2:#EFEDE7; --kdt-ivory:#F3F5FB; --kdt-navy:#0B1430;
+  --kdt-hair:rgba(11,20,48,.12); --kdt-hair-2:rgba(11,20,48,.22);
+  --kdt-lift:0 1px 0 rgba(255,255,255,.7) inset,0 24px 48px -32px rgba(11,20,48,.28);
+  --kdt-lift-hi:0 1px 0 rgba(255,255,255,.7) inset,0 40px 70px -36px rgba(11,20,48,.42);
+  --kdt-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 제목: 명조체 ---------- */
+:root .kdt-h2,:root .kdt-pagehead h1,:root .kdt-end h2,:root .kdt-band h2,:root .kdt-svc h2{font-family:var(--kdt-serif);font-weight:400;letter-spacing:-.035em}
+:root .kdt-h2{font-size:clamp(32px,3.6vw,54px);line-height:1.22}
+:root .kdt-pagehead h1{font-size:clamp(38px,5vw,72px);line-height:1.16}
+:root .kdt-end h2{font-size:clamp(34px,4.4vw,64px);line-height:1.2}
+:root .kdt-svc h2{font-size:clamp(28px,3vw,42px);line-height:1.25}
+:root .kdt-lab .kdt-h2,:root .kdt-intro .kdt-h2,:root .kdt-hq .kdt-h2{font-size:clamp(30px,3vw,46px)}
+:root .kdt-h2 em,:root .kdt-pagehead h1 em,:root .kdt-end h2 em{position:relative;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--kdt-blue);font-style:normal}
+:root .kdt-sec--dark .kdt-h2 em,:root .kdt-pagehead h1 em,:root .kdt-end h2 em{color:#fff;background:none}
+:root .kdt-h2 em::after,:root .kdt-pagehead h1 em::after,:root .kdt-end h2 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:1px;background:linear-gradient(90deg,currentColor,transparent);opacity:.55}
+:root .kdt-lead{font-weight:400;color:#565E70}
+:root .kdt-label{font-size:11px;letter-spacing:.3em;color:#6C7794}
+:root .kdt-label::before{width:40px;background:currentColor;opacity:.6}
+:root .kdt-sec--dark .kdt-label,:root .kdt-pagehead .kdt-label,:root .kdt-end .kdt-label{color:rgba(200,212,255,.6)}
+/* 카드 제목 */
+:root .kdt-case h3,:root .kdt-rule h3,:root .kdt-way h3,:root .kdt-file h3,:root .kdt-flow h3,:root .kdt-aid-box h3,:root .kdt-diag-q h3,:root .kdt-pcard h3{font-family:var(--kdt-serif);font-weight:500;letter-spacing:-.03em}
+:root .kdt-media b,:root .kdt-region b{font-weight:600}
+/* 숫자: 명조 */
+:root .kdt-case-res b,:root .kdt-file-res b,:root .kdt-res-price b,:root .kdt-clean b{font-family:var(--kdt-serif);font-weight:400;letter-spacing:-.02em}
+:root .kdt-case-res b{font-size:24px;color:var(--kdt-navy)}
+
+/* ---------- 밝은 섹션: 아이보리 종이 질감 ---------- */
+:root .kdt-sec:not(.kdt-sec--soft):not(.kdt-sec--dark):not(.kdt-end){background:var(--kdt-noise),#FBFAF7}
+:root .kdt-sec--soft{background:var(--kdt-noise),linear-gradient(180deg,var(--kdt-paper) 0%,var(--kdt-paper-2) 100%);border-top:1px solid var(--kdt-hair)}
+:root .kdt-sec:not(.kdt-sec--dark):not(.kdt-end)+.kdt-sec:not(.kdt-sec--dark):not(.kdt-end){border-top:1px solid var(--kdt-hair)}
+
+/* ---------- 카드: 얇은 선 + 낮은 그림자 + 작은 모서리 ---------- */
+:root .kdt-card,:root .kdt-diag-q,:root .kdt-flow li,:root .kdt-media a,:root .kdt-case,:root .kdt-net-call,:root .kdt-region,
+:root .kdt-rule,:root .kdt-file,:root .kdt-way,:root .kdt-br,:root .kdt-aid-no,:root .kdt-values li{
+  background:#fff;border:1px solid var(--kdt-hair);border-radius:6px;box-shadow:var(--kdt-lift)}
+:root .kdt-media a:hover,:root .kdt-case:hover,:root .kdt-region:hover,:root .kdt-br:hover,:root .kdt-way:hover,:root .kdt-flow li:hover{transform:translateY(-4px);box-shadow:var(--kdt-lift-hi);border-color:var(--kdt-hair-2)}
+:root .kdt-flow li.is-key{border-color:var(--kdt-navy);box-shadow:var(--kdt-lift-hi)}
+:root .kdt-flow li::after{border-color:var(--kdt-hair-2)}
+:root .kdt-br.is-hq{border-color:var(--kdt-navy)}
+:root .kdt-photo{border-radius:4px}
+:root .kdt-case .kdt-photo,:root .kdt-file-pics .kdt-photo{border-radius:0}
+:root .kdt-table-scroll{border-radius:6px;border:1px solid var(--kdt-hair);box-shadow:var(--kdt-lift)}
+:root .kdt-table thead th{background:var(--kdt-navy);font-weight:500;letter-spacing:.02em}
+:root .kdt-sym li,:root .kdt-pack li{border-radius:4px;border:1px solid var(--kdt-hair);box-shadow:none}
+:root .kdt-chip{border-radius:2px;background:transparent;border:1px solid var(--kdt-hair-2);color:var(--kdt-navy);font-weight:600}
+:root .kdt-chip--signal{border-color:rgba(200,80,30,.35);color:#B4441A;background:transparent}
+:root .kdt-opt{border-radius:4px;border:1px solid var(--kdt-hair);box-shadow:none}
+:root .kdt-opt[aria-pressed="true"]{background:var(--kdt-navy);border-color:var(--kdt-navy);color:#fff;box-shadow:0 16px 30px -18px rgba(11,20,48,.7)}
+:root .kdt-opt[aria-pressed="true"] svg{color:#fff}
+:root .kdt-chips button{border-radius:2px;border:1px solid var(--kdt-hair)}
+:root .kdt-search input{border-radius:2px;border:1px solid var(--kdt-hair)}
+:root .kdt-media svg{background:transparent;box-shadow:none;border:1px solid var(--kdt-hair-2);border-radius:50%;color:var(--kdt-navy);padding:10px}
+:root .kdt-steps6 i{border-width:1px;border-color:var(--kdt-navy);font-family:var(--kdt-serif);font-weight:400;color:var(--kdt-navy)}
+:root .kdt-steps6 li:nth-child(4) i{background:var(--kdt-navy)}
+:root .kdt-pack li b{background:var(--kdt-navy);font-family:var(--kdt-serif);font-weight:400}
+:root .kdt-ransom-alert{border-radius:4px;background:#FBF6F2;border:1px solid rgba(180,68,26,.2)}
+:root .kdt-subnav a{border-radius:2px}
+:root .kdt-subnav a.is-on{background:var(--kdt-navy)}
+:root .kdt-faq summary::before{font-family:var(--kdt-serif);font-weight:400;font-size:20px;color:var(--kdt-navy)}
+
+/* ---------- 버튼: 히어로와 같은 각진 형태 ---------- */
+:root .kdt-btn{border-radius:2px;font-weight:600}
+:root .kdt-btn--signal,:root .kdt-btn--blue{background:var(--kdt-navy);color:#fff;box-shadow:0 18px 36px -20px rgba(11,20,48,.8)}
+:root .kdt-btn--signal:hover,:root .kdt-btn--blue:hover{background:#16234D}
+:root .kdt-btn--signal small,:root .kdt-btn--blue small{color:#AFC1FF}
+:root .kdt-btn--line{border:1px solid var(--kdt-hair-2);background:transparent;box-shadow:none;color:var(--kdt-navy)}
+:root .kdt-sec--dark .kdt-btn--signal,:root .kdt-end .kdt-btn--signal,:root .kdt-pagehead .kdt-btn--signal,:root .kdt-diag-r .kdt-btn--signal,:root .kdt-aid-yes .kdt-btn--signal,:root .kdt-way.is-main .kdt-btn--signal,:root .kdt-band .kdt-btn--signal{background:var(--kdt-ivory);color:var(--kdt-navy);box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+:root .kdt-sec--dark .kdt-btn--signal small,:root .kdt-end .kdt-btn--signal small,:root .kdt-diag-r .kdt-btn--signal small,:root .kdt-aid-yes .kdt-btn--signal small,:root .kdt-way.is-main .kdt-btn--signal small,:root .kdt-band .kdt-btn--signal small{color:var(--kdt-blue)}
+:root .kdt-sec--dark .kdt-btn--line,:root .kdt-end .kdt-btn--line,:root .kdt-pagehead .kdt-btn--line,:root .kdt-diag-r .kdt-btn--line,:root .kdt-band .kdt-btn--line{border-radius:2px;border-color:rgba(235,240,252,.3)}
+:root .kdt-hd-tel{border-radius:2px}
+:root .kdt-hd-tel i{border-radius:50%}
+
+/* ---------- 어두운 카드 ---------- */
+:root .kdt-aid-yes,:root .kdt-diag-r,:root .kdt-way.is-main,:root .kdt-region.is-hq,:root .kdt-clean,:root .kdt-file-res{
+  border-radius:6px;background:radial-gradient(460px 280px at 100% 0%,rgba(110,145,255,.22),transparent 65%),linear-gradient(160deg,#111D44 0%,#070D1F 75%);
+  border:1px solid rgba(200,212,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 80px -40px rgba(7,13,31,.8)}
+:root .kdt-aid-no h3 i,:root .kdt-aid-yes h3 i{background:transparent;border:1px solid currentColor;box-shadow:none;font-size:15px}
+:root .kdt-aid-no h3 i{color:#B4441A}
+:root .kdt-aid-yes h3 i{color:#C9D6FF}
+
+/* ---------- 어두운 섹션: 히어로 사진을 반투명하게 깔기 ---------- */
+:root .kdt-sec--dark,:root .kdt-end,:root .kdt-pagehead,:root .kdt-band{position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(900px 500px at 85% 0%,rgba(90,125,255,.22),transparent 65%),linear-gradient(180deg,#0A1330 0%,#050A18 100%)}
+:root .kdt-sec--dark::before,:root .kdt-end::before,:root .kdt-pagehead::before,:root .kdt-band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(90deg,rgba(5,10,24,.92) 0%,rgba(5,10,24,.55) 55%,rgba(5,10,24,.8) 100%),var(--kdt-photo,none);background-size:cover;background-position:center;
+  opacity:.9;filter:grayscale(.55) contrast(1.05);-webkit-mask-image:none;mask-image:none}
+:root .kdt-pagehead::after{opacity:.5}
+:root .kdt-end::before{background-image:radial-gradient(600px 400px at 50% 30%,rgba(5,10,24,.2),rgba(5,10,24,.85) 75%),var(--kdt-photo,none);background-position:center 60%}
+:root .kdt-band::before{background-image:linear-gradient(90deg,rgba(5,10,24,.95),rgba(5,10,24,.6)),var(--kdt-photo,none)}
+:root .kdt-band h2{color:#fff}
+/* 다크 섹션 안 유리 카드 */
+:root .kdt-eq-g,:root .kdt-policy li,:root .kdt-pcard,:root .kdt-res-price{border-radius:6px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 60%);border:1px solid rgba(255,255,255,.12)}
+:root .kdt-eq-g li{border-radius:2px}
+
+@media (max-width:768px){
+  :root .kdt-h2{font-size:clamp(28px,7.4vw,36px)}
+  :root .kdt-pagehead h1{font-size:clamp(32px,8.6vw,42px)}
+  :root .kdt-btn{border-radius:2px}
+}
+</style>
+
+
+
+<script>
+(function(){
+  function fmtTel(n){return 'tel:'+String(n).replace(/[^0-9+]/g,'');}
+  window.KDT_INIT = function(root){
+    var C = window.KDT_CONFIG || {}; root = root || document;
+    // 글자 채우기
+    root.querySelectorAll('[data-kdt-text]').forEach(function(el){var v=C[el.getAttribute('data-kdt-text')]; if(v) el.textContent=v;});
+    // 전화 링크
+    root.querySelectorAll('[data-kdt-tel]').forEach(function(el){var v=C[el.getAttribute('data-kdt-tel')]; if(v) el.setAttribute('href',fmtTel(v));});
+    // 일반 링크
+    root.querySelectorAll('[data-kdt-href]').forEach(function(el){
+      var k=el.getAttribute('data-kdt-href'), v=k.indexOf('page.')===0 ? (C.pages||{})[k.slice(5)] : C[k];
+      if(v){el.setAttribute('href',v + (el.getAttribute('data-kdt-hash')||''));}
+      else if(k==='remote'){el.setAttribute('href',(C.pages||{}).remote||'/remote');}
+      if(/^https?:/.test(el.getAttribute('href')||'')&&!el.hasAttribute('target')){el.setAttribute('target','_blank');el.setAttribute('rel','noopener');}
+    });
+    // 히어로 사진을 어두운 섹션 배경(반투명)으로도 사용
+    if((C.images||{})['hero-bg']){document.documentElement.style.setProperty('--kdt-photo','url("'+C.images['hero-bg']+'")');}
+    // 이미지
+    root.querySelectorAll('[data-kdt-img]').forEach(function(img){
+      var v=(C.images||{})[img.getAttribute('data-kdt-img')], box=img.closest('.kdt-photo');
+      if(v){img.src=v; img.onerror=function(){box&&box.classList.add('is-empty');};}
+      else if(box){box.classList.add('is-empty');}
+    });
+    // 스크롤 등장
+    var items=root.querySelectorAll('.kdt-reveal:not(.is-in)');
+    if(!('IntersectionObserver' in window)){items.forEach(function(e){e.classList.add('is-in')});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(e){io.observe(e)});
+  };
+  if(document.readyState!=='loading') window.KDT_INIT(); else document.addEventListener('DOMContentLoaded',function(){window.KDT_INIT()});
+})();
+</script>
+<style>body{margin:0}</style></head><body>
+<!--
+ KDT · 헤더 (공통)
+ 넣는 곳: 각 페이지 맨 위 첫 섹션 > 코드 위젯 (아임웹 기본 헤더는 끄기). 어디에 넣어도 자동으로 화면 맨 위에 붙습니다.
+ 메뉴 주소는 00_공통_head코드의 KDT_CONFIG.pages 값을 따라갑니다.
+ 아임웹 기본 메뉴는 '숨김' 처리하고 이 코드를 씁니다. (페이지 자체는 아임웹 메뉴 관리에 그대로 둡니다)
+-->
+<style>
+.kdt-hd{position:sticky;top:0;z-index:900;background:#fff;border-bottom:1px solid var(--kdt-line)}
+.kdt-hd-in{display:flex;align-items:center;height:76px;gap:28px}
+.kdt-logo{display:flex;align-items:center;gap:12px;flex:none}
+.kdt-logo-mark{width:66px;height:auto}
+.kdt-logo-img{height:40px;width:auto}
+.kdt-logo-txt{display:flex;flex-direction:column;line-height:1.15}
+.kdt-logo-txt b{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--kdt-ink)}
+.kdt-logo-txt > span:not(.kdt-logo-team){font-family:var(--kdt-mono);font-size:9.5px;letter-spacing:.14em;color:var(--kdt-mute);text-transform:uppercase}
+.kdt-gnb{display:flex;gap:6px;margin-left:auto}
+.kdt-gnb a{position:relative;padding:10px 16px;font-size:16px;font-weight:700;color:#2A3247;border-radius:10px}
+.kdt-gnb a:hover{color:var(--kdt-blue);background:var(--kdt-blue-soft)}
+.kdt-gnb a.is-on{color:var(--kdt-blue)}
+.kdt-gnb a.is-on::after{content:"";position:absolute;left:16px;right:16px;bottom:2px;height:2px;background:var(--kdt-blue)}
+.kdt-hd-cta{display:flex;align-items:center;gap:10px;flex:none}
+.kdt-hd-tel{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:var(--kdt-ink);color:#fff}
+.kdt-hd-tel i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--kdt-signal)}
+.kdt-hd-tel svg{width:14px;height:14px}
+.kdt-hd-tel span{display:flex;flex-direction:column;line-height:1.1}
+.kdt-hd-tel small{font-size:10.5px;color:#A9B4CF;font-weight:600}
+.kdt-hd-tel b{font-family:var(--kdt-mono);font-size:16px;letter-spacing:.02em}
+/* 긴급 전화: 헤더에 어울리는 가벼운 형태 (테마 공통 덮어쓰기) */
+:root:root:root .kdt-hd-tel{position:relative;height:48px;padding:0 4px 0 22px;gap:12px;border-radius:0;background:none;box-shadow:none;color:var(--kdt-ink)}
+:root:root:root .kdt-hd-tel::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:currentColor;opacity:.14}
+:root:root:root .kdt-hd-tel i{position:relative;width:34px;height:34px;border-radius:50%;background:none;border:1px solid color-mix(in srgb,var(--kdt-signal) 45%,transparent);box-shadow:none}
+:root:root:root .kdt-hd-tel i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--kdt-signal);opacity:0;animation:kdtTelRing 2.6s ease-out infinite}
+:root:root:root .kdt-hd-tel svg{width:15px;height:15px;fill:var(--kdt-signal)}
+:root:root:root .kdt-hd-tel span{gap:4px}
+:root:root:root .kdt-hd-tel small{font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--kdt-signal)}
+:root:root:root .kdt-hd-tel b{font-family:var(--kdt-mono);font-size:17px;font-weight:700;letter-spacing:.01em;color:inherit;transition:color .2s}
+:root:root:root .kdt-hd-tel:hover b{color:var(--kdt-signal)}
+@keyframes kdtTelRing{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.55);opacity:0}}
+@media (prefers-reduced-motion:reduce){:root:root:root .kdt-hd-tel i::after{animation:none}}
+.kdt-burger{display:none;width:44px;height:44px;border-radius:10px;align-items:center;justify-content:center}
+.kdt-burger span,.kdt-burger span::before,.kdt-burger span::after{display:block;width:22px;height:2px;background:var(--kdt-ink);position:relative;transition:.25s}
+.kdt-burger span::before,.kdt-burger span::after{content:"";position:absolute;left:0}
+.kdt-burger span::before{top:-7px}.kdt-burger span::after{top:7px}
+.kdt-hd.is-open .kdt-burger span{background:transparent}
+.kdt-hd.is-open .kdt-burger span::before{top:0;transform:rotate(45deg)}
+.kdt-hd.is-open .kdt-burger span::after{top:0;transform:rotate(-45deg)}
+.kdt-mnav{display:none}
+.kdt-gnb a{white-space:nowrap}
+.kdt-logo-team{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--kdt-signal);white-space:nowrap}
+.kdt-logo-team i{font-style:normal;padding:2px 5px;border-radius:4px;background:var(--kdt-signal);color:#fff;font:800 9.5px/1 var(--kdt-mono);letter-spacing:.08em}
+/* 메뉴 7개: 좁은 PC 화면에서 간격·글자를 줄이고 전화 버튼은 아이콘만 */
+@media (max-width:1320px){:root .kdt-hd-in{gap:18px}:root .kdt-gnb{gap:0}:root .kdt-gnb a{padding:10px 11px;font-size:15px}:root .kdt-gnb a.is-on::after{left:11px;right:11px}}
+@media (max-width:1200px){:root .kdt-hd-tel{padding:0 10px}:root .kdt-hd-tel span{display:none}:root .kdt-gnb a{padding:10px 9px;font-size:14.5px}}
+@media (max-width:1024px){
+  .kdt-gnb{display:none}
+  .kdt-hd-cta{margin-left:auto}
+  .kdt-burger{display:flex}
+  .kdt-mnav{display:block;position:fixed;left:0;right:0;top:76px;bottom:0;background:#fff;padding:12px 20px 40px;overflow-y:auto;opacity:0;transform:translateY(-10px);transition:opacity .25s ease,transform .25s ease,visibility .25s;visibility:hidden;pointer-events:none}
+  .kdt-hd.is-open .kdt-mnav{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .kdt-mnav a.kdt-mnav-item{display:flex;justify-content:space-between;align-items:center;padding:20px 4px;border-bottom:1px solid var(--kdt-line);font-size:20px;font-weight:800}
+  .kdt-mnav a.kdt-mnav-item small{font-family:var(--kdt-mono);font-size:11px;letter-spacing:.14em;color:var(--kdt-mute);font-weight:700}
+  .kdt-mnav .kdt-mnav-cta{display:grid;gap:10px;margin-top:28px}
+  .kdt-mnav .kdt-btn{width:100%}
+}
+@media (max-width:768px){
+  .kdt-hd-in{height:64px;gap:12px}
+  .kdt-mnav{top:64px}
+  .kdt-logo-mark{width:54px}
+  .kdt-logo-txt b{font-size:16px}
+  .kdt-logo-team{margin-top:2px;font-size:11px}
+  /* 모바일: 햄버거 옆 작은 긴급 전화 아이콘 */
+  :root:root:root .kdt-hd-tel{display:flex;height:44px;padding:0;gap:0}
+  :root:root:root .kdt-hd-tel::before,:root:root:root .kdt-hd-tel span{display:none}
+  :root:root:root .kdt-hd-tel i{width:38px;height:38px}
+  .kdt-hd-cta{gap:4px}
+}
+@media (max-width:1024px){
+  /* 메뉴를 열면 하단 상담 바를 숨겨 메뉴 아래 버튼이 가리지 않게 */
+  html:has(.kdt-hd.is-open) .kdt-float{opacity:0;visibility:hidden;pointer-events:none}
+  .kdt-mnav{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+}
+</style>
+
+<header class="kdt kdt-hd" id="kdtHeader">
+  <div class="kdt-wrap kdt-hd-in">
+    <a class="kdt-logo" href="/" data-kdt-href="page.home" aria-label="한국데이터복구기술 KDT 랜섬웨어복구팀 홈으로">
+      <svg class="kdt-logo-mark" viewBox="0 0 120 64" aria-hidden="true">
+        <ellipse cx="60" cy="36" rx="58" ry="26" fill="#1F3E9C"/>
+        <path d="M95 4l7 7-7 7-7-7z" fill="#1F3E9C"/>
+        <text x="60" y="46" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="28" letter-spacing="6" fill="#fff">KDT</text>
+      </svg>
+      <span class="kdt-logo-txt"><b>한국데이터복구기술</b><span class="kdt-logo-team"><i>KDT</i>랜섬웨어복구팀</span></span>
+    </a>
+    <nav class="kdt-gnb" aria-label="주 메뉴">
+      <a href="/ransomware" data-kdt-href="page.ransomware" data-kdt-nav="ransomware">랜섬웨어 복구</a>
+      <a href="/enterprise" data-kdt-href="page.enterprise" data-kdt-nav="enterprise">서버·NAS</a>
+      <a href="/service" data-kdt-href="page.service" data-kdt-nav="service">서비스·비용</a>
+      <a href="/cases" data-kdt-href="page.cases" data-kdt-nav="cases">사례·후기</a>
+      <a href="/remote" data-kdt-href="page.remote" data-kdt-nav="remote">원격지원</a>
+      <a href="/contact" data-kdt-href="page.contact" data-kdt-nav="contact">상담·접수</a>
+      <a href="/about" data-kdt-href="page.about" data-kdt-nav="about">팀 소개</a>
+    </nav>
+    <div class="kdt-hd-cta">
+      <a class="kdt-hd-tel" href="tel:01067830972" data-kdt-tel="emergency" aria-label="랜섬웨어 24시간 긴급 상담 전화하기">
+        <i><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></i>
+        <span><small>24H 랜섬웨어 긴급</small><b data-kdt-text="emergency">010-6783-0972</b></span>
+      </a>
+      <button class="kdt-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="kdtMnav"><span></span></button>
+    </div>
+  </div>
+  <nav class="kdt-mnav" id="kdtMnav" aria-label="모바일 메뉴">
+    <a class="kdt-mnav-item" href="/" data-kdt-href="page.home">홈 <small>HOME</small></a>
+    <a class="kdt-mnav-item" href="/ransomware" data-kdt-href="page.ransomware">랜섬웨어 복구 <small>RANSOMWARE</small></a>
+    <a class="kdt-mnav-item" href="/enterprise" data-kdt-href="page.enterprise">서버·NAS 복구 <small>ENTERPRISE</small></a>
+    <a class="kdt-mnav-item" href="/service" data-kdt-href="page.service">복구 서비스·비용 <small>SERVICE</small></a>
+    <a class="kdt-mnav-item" href="/cases" data-kdt-href="page.cases">복구 사례·후기 <small>CASES</small></a>
+    <a class="kdt-mnav-item" href="/remote" data-kdt-href="page.remote">원격지원 <small>REMOTE</small></a>
+    <a class="kdt-mnav-item" href="/contact" data-kdt-href="page.contact">상담·접수 <small>CONTACT</small></a>
+    <a class="kdt-mnav-item" href="/about" data-kdt-href="page.about">팀 소개 <small>ABOUT</small></a>
+    <div class="kdt-mnav-cta">
+      <a class="kdt-btn kdt-btn--signal" href="tel:01067830972" data-kdt-tel="emergency">24시간 긴급 상담 <small data-kdt-text="emergency">010-6783-0972</small></a>
+      <a class="kdt-btn kdt-btn--line" href="http://pf.kakao.com/_UxlDuT" data-kdt-href="kakao">카카오톡으로 사진 보내기</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+(function(){
+  var hd=document.getElementById('kdtHeader'); if(!hd||hd.dataset.ready) return; hd.dataset.ready='1';
+  // 아임웹 섹션 안에 넣어도 화면 위에 붙도록, 헤더를 페이지 맨 위(body 바로 아래)로 옮깁니다
+  if(hd.parentNode!==document.body){document.body.insertBefore(hd,document.body.firstChild);}
+  var btn=hd.querySelector('.kdt-burger');
+  btn.addEventListener('click',function(){
+    var open=hd.classList.toggle('is-open'); btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
+    document.documentElement.style.overflow=open?'hidden':'';
+  });
+  // 로고를 이미지로 쓰는 경우
+  var C=window.KDT_CONFIG||{}; if(C.images&&C.images.logo){var l=hd.querySelector('.kdt-logo');l.innerHTML='<img class="kdt-logo-img" src="'+C.images.logo+'" alt="한국데이터복구기술 KDT">';}
+  // 현재 메뉴 표시
+  var path=location.pathname.replace(/\/+$/,'')||'/';
+  hd.querySelectorAll('[data-kdt-nav]').forEach(function(a){
+    var p=((C.pages||{})[a.getAttribute('data-kdt-nav')]||'').replace(/\/+$/,'');
+    if(p&&p!=='/'&&(path.indexOf(p)===0||(p.indexOf('#')<0&&path.slice(-p.length)===p))) a.classList.add('is-on');
+  });
+  window.KDT_INIT&&window.KDT_INIT(hd);
+})();
+</script>
+
+<!--
+ KDT · 복구 사례·후기 페이지 (/cases) 윗부분
+ 페이지 구성 순서:
+   [40_복구사례후기_A 코드]  ← 이 파일: 상단 + 대표 사례 3건 + '복구 사례' 게시판 제목
+   [아임웹 게시판 위젯: 복구 사례]   (쓰기 권한: 관리자만)
+   [41_복구사례후기_B 코드]  ← '고객 후기' 제목
+   [아임웹 게시판 위젯: 고객 후기]   (쓰기 권한: 회원 / 관리자 승인 후 노출 / 스팸 방지 켜기)
+   [90_공통_마무리CTA 코드]
+-->
+<style>
+.kdt-file{display:grid;grid-template-columns:1fr 1.1fr;gap:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--kdt-line)}
+.kdt-file+.kdt-file{margin-top:24px}
+.kdt-file-pics{display:grid;grid-template-rows:1fr 1fr;gap:2px;background:var(--kdt-line)}
+.kdt-file-pics .kdt-photo{border-radius:0;aspect-ratio:auto;min-height:200px}
+.kdt-file-b{padding:40px}
+.kdt-file-meta{display:flex;gap:8px;flex-wrap:wrap}
+.kdt-file h3{margin-top:16px;font-size:clamp(22px,2.4vw,28px);font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.kdt-file-log{margin-top:24px;display:grid;gap:0;border-left:2px solid var(--kdt-blue-soft)}
+.kdt-file-log li{position:relative;padding:0 0 18px 22px}
+.kdt-file-log li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--kdt-blue)}
+.kdt-file-log b{display:block;font-family:var(--kdt-mono);font-size:12px;letter-spacing:.12em;color:var(--kdt-blue)}
+.kdt-file-log p{margin-top:4px;font-size:15px;color:var(--kdt-sub)}
+.kdt-file-res{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border-radius:12px;background:var(--kdt-ink);color:#fff}
+.kdt-file-res small{display:block;font-size:12.5px;color:#8C99C0}
+.kdt-file-res b{font-family:var(--kdt-mono);font-size:22px}
+.kdt-file-res span{font-size:13px;color:#A9B4CF;text-align:right}
+.kdt-boardhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+@media (max-width:1024px){.kdt-file{grid-template-columns:1fr}.kdt-file-pics{grid-template-rows:none;grid-template-columns:1fr 1fr}.kdt-file-pics .kdt-photo{aspect-ratio:4/3;min-height:0}}
+@media (max-width:768px){.kdt-file-b{padding:26px 22px}.kdt-file-res{flex-direction:column;align-items:flex-start}.kdt-file-res span{text-align:left}}
+</style>
+
+<div class="kdt" id="kdtCases">
+  <header class="kdt-pagehead">
+    <div class="kdt-wrap">
+      <span class="kdt-label">Case Files &amp; Reviews</span>
+      <h1>어떻게 복구했는지<br>과정까지 기록합니다</h1>
+      <p>증상, 진단, 작업 방법, 결과를 그대로 남깁니다. 비슷한 증상의 사례를 보시면 내 장치의 복구 가능성을 가늠하실 수 있습니다.</p>
+      <nav class="kdt-crumb" aria-label="현재 위치"><a href="/" data-kdt-href="page.home">HOME</a><span>/</span><span>복구 사례·후기</span></nav>
+    </div>
+  </header>
+
+  <nav class="kdt-subnav" aria-label="페이지 안 바로가기">
+    <div class="kdt-wrap"><ul>
+      <li><a href="#featured">대표 사례</a></li>
+      <li><a href="#case-board">복구 사례 전체</a></li>
+      <li><a href="#reviews">고객 후기</a></li>
+    </ul></div>
+  </nav>
+
+  <section class="kdt-sec" id="featured" aria-labelledby="caseFeatT">
+    <div class="kdt-wrap">
+      <div class="kdt-head kdt-reveal">
+        <span class="kdt-label">Featured Cases</span>
+        <h2 class="kdt-h2" id="caseFeatT">대표 복구 사례</h2>
+      </div>
+
+      <article class="kdt-file kdt-reveal">
+        <div class="kdt-file-pics">
+          <div class="kdt-photo"><img data-kdt-img="case-microsd" alt="손상된 MicroSD카드를 리더기에 연결한 모습" loading="lazy"></div>
+          <div class="kdt-photo"><img data-kdt-img="case-microsd-2" alt="복구 프로그램에서 추출한 가족 사진 목록(개인정보 흐림 처리)" loading="lazy"></div>
+        </div>
+        <div class="kdt-file-b">
+          <div class="kdt-file-meta"><span class="kdt-chip">MicroSD</span><span class="kdt-chip kdt-chip--signal">배드섹터</span><span class="kdt-chip">2018.12 · 대구 본사</span></div>
+          <h3>파일을 열면 멈춰 버리는 SD카드에서 가족 여행 사진을 되찾다</h3>
+          <ol class="kdt-file-log">
+            <li><b>SYMPTOM</b><p>스마트폰에서 쓰던 카드. 파일을 열면 로딩만 되다가 멈추고 사라지는 증상.</p></li>
+            <li><b>DIAGNOSIS</b><p>진단 중 시스템이 간헐적으로 멈추고 배드섹터 경고 발생. 읽을수록 상태가 나빠질 수 있는 상황.</p></li>
+            <li><b>PROCESS</b><p>추가 손상을 막기 위해 카드 전체를 이미지 파일로 먼저 복제. 복제본에서 사진·영상 우선 추출 후 손상 파일 정리.</p></li>
+          </ol>
+          <div class="kdt-file-res"><div><small>RESULT</small><b>29GB 중 13.5GB 복구</b></div><span>저장된 데이터의 약 90%<br>고객이 센터에서 직접 확인 후 인도</span></div>
+        </div>
+      </article>
+
+      <article class="kdt-file kdt-reveal">
+        <div class="kdt-file-pics">
+          <div class="kdt-photo"><img data-kdt-img="case-sd" alt="입고된 32GB MicroSD카드 앞면과 뒷면" loading="lazy"></div>
+          <div class="kdt-photo"><img data-kdt-img="case-sd-2" alt="SD카드에서 복구한 사진 썸네일 화면(흐림 처리)" loading="lazy"></div>
+        </div>
+        <div class="kdt-file-b">
+          <div class="kdt-file-meta"><span class="kdt-chip">MicroSD</span><span class="kdt-chip kdt-chip--signal">물리 배드섹터</span><span class="kdt-chip">2018.12 · 대구 본사</span></div>
+          <h3>일반 복구 프로그램이 멈추던 카드, 정밀 장비로 95% 이상 복구</h3>
+          <ol class="kdt-file-log">
+            <li><b>SYMPTOM</b><p>외관 손상은 없지만 내부 데이터가 깨진 채 입고.</p></li>
+            <li><b>DIAGNOSIS</b><p>물리적 배드섹터가 심해 소프트웨어 작업 중 에러 반복. 일반 장비로는 작업 불가.</p></li>
+            <li><b>PROCESS</b><p>정밀 복구 장비로 불량 영역을 피해 이미지화한 뒤, 이미지에서 데이터 추출.</p></li>
+          </ol>
+          <div class="kdt-file-res"><div><small>RESULT</small><b>데이터 95% 이상 복구</b></div><span>소프트웨어 복구 불가 상태에서<br>장비 작업으로 전환</span></div>
+        </div>
+      </article>
+
+      <article class="kdt-file kdt-reveal">
+        <div class="kdt-file-pics">
+          <div class="kdt-photo"><img data-kdt-img="case-kakao" alt="카카오톡 복구를 위해 입고된 스마트폰" loading="lazy"></div>
+          <div class="kdt-photo"><img data-kdt-img="lab-board" alt="메모리 칩 분석을 위해 분해한 스마트폰 메인보드" loading="lazy"></div>
+        </div>
+        <div class="kdt-file-b">
+          <div class="kdt-file-meta"><span class="kdt-chip">스마트폰</span><span class="kdt-chip kdt-chip--signal">카카오톡 삭제</span><span class="kdt-chip">2019.01 · 대구 본사</span></div>
+          <h3>오래전에 지운 카카오톡 대화, 800여 건을 다시 찾다</h3>
+          <ol class="kdt-file-log">
+            <li><b>SYMPTOM</b><p>대화를 지운 지 꽤 지난 상태. 상대가 말을 바꿔 당시 대화 내용 확인이 필요.</p></li>
+            <li><b>DIAGNOSIS</b><p>기종, 삭제 시점, 평소 카카오톡 사용량을 확인. 사용량이 많지 않아 남은 데이터가 있을 가능성 확인.</p></li>
+            <li><b>PROCESS</b><p>앱 내부 데이터를 분석해 삭제 대화 추출. 날짜·발신자별로 엑셀 문서로 정리.</p></li>
+          </ol>
+          <div class="kdt-file-res"><div><small>RESULT</small><b>삭제 대화 800여 건 복구</b></div><span>전체 대화 약 3만 건 분석<br>같은 기종이라도 결과는 매번 다릅니다</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="kdt-sec kdt-sec--soft" id="case-board" style="padding-bottom:40px" aria-labelledby="caseBoardT">
+    <div class="kdt-wrap kdt-boardhead kdt-reveal">
+      <div>
+        <span class="kdt-label">All Cases</span>
+        <h2 class="kdt-h2" id="caseBoardT">장치별 복구 사례</h2>
+        <p class="kdt-lead">KDT 엔지니어가 작업을 마친 뒤 직접 작성합니다. 개인정보가 담긴 화면은 가려서 올립니다.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('kdtCases'); if(!root) return;
+  var links=root.querySelectorAll('.kdt-subnav a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('is-on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href')); s&&io.observe(s);});
+  }
+  window.KDT_INIT&&window.KDT_INIT(root);
+})();
+</script>
+<div style="background:#fff;padding:24px 0 96px"><div style="max-width:1200px;margin:0 auto;padding:0 24px">
+<div style="border:2px dashed #C3CBE0;border-radius:14px;padding:48px 24px;text-align:center;font-family:Pretendard,sans-serif;color:#5A6680;background:#F7F8FC">
+<b style="display:block;font-size:17px;color:#1F3E9C">[아임웹 기본 위젯] 복구 사례 게시판 (갤러리형)</b><span style="display:block;margin-top:8px;font-size:14px">게시판: 복구 사례 / 쓰기 권한: 관리자</span>
+<span style="display:block;margin-top:6px;font-size:12px;color:#8A94AB">※ 미리보기 전용 안내 상자입니다. 실제 사이트에는 이 자리에 아임웹 위젯이 들어갑니다.</span></div></div></div><!--
+ KDT · 복구 사례·후기 페이지 가운데 ('고객 후기' 제목)
+ 넣는 곳: [아임웹 게시판: 복구 사례] 바로 아래 > 코드 위젯
+ 바로 아래에 [아임웹 게시판: 고객 후기] 위젯을 놓습니다. (위젯 섹션 배경: 흰색)
+-->
+<style>
+.kdt-revhead{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.kdt-revrule{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--kdt-sub)}
+.kdt-revrule span::before{content:"✓";margin-right:6px;color:var(--kdt-blue);font-weight:800}
+@media (max-width:768px){.kdt-revhead{grid-template-columns:1fr}}
+</style>
+<div class="kdt" id="kdtReviewsHead">
+  <section class="kdt-sec" id="reviews" style="padding-bottom:40px;scroll-margin-top:140px" aria-labelledby="revHeadT">
+    <div class="kdt-wrap">
+      <div class="kdt-revhead kdt-reveal">
+        <div>
+          <span class="kdt-label">Customer Reviews</span>
+          <h2 class="kdt-h2" id="revHeadT">고객 후기</h2>
+          <p class="kdt-lead">복구를 맡겨 주신 고객님이 직접 남긴 후기입니다.</p>
+        </div>
+      </div>
+      <div class="kdt-revrule kdt-reveal">
+        <span>회원 로그인 후 작성</span>
+        <span>관리자 확인 후 게시</span>
+        <span>광고·홍보 글은 바로 삭제</span>
+      </div>
+    </div>
+  </section>
+</div>
+<script>window.KDT_INIT&&window.KDT_INIT(document.getElementById('kdtReviewsHead'));</script>
+<div style="background:#fff;padding:24px 0 96px"><div style="max-width:1200px;margin:0 auto;padding:0 24px">
+<div style="border:2px dashed #C3CBE0;border-radius:14px;padding:48px 24px;text-align:center;font-family:Pretendard,sans-serif;color:#5A6680;background:#F7F8FC">
+<b style="display:block;font-size:17px;color:#1F3E9C">[아임웹 기본 위젯] 고객 후기 게시판 (리스트형)</b><span style="display:block;margin-top:8px;font-size:14px">게시판: 고객 후기 / 쓰기: 회원 · 관리자 승인 후 노출</span>
+<span style="display:block;margin-top:6px;font-size:12px;color:#8A94AB">※ 미리보기 전용 안내 상자입니다. 실제 사이트에는 이 자리에 아임웹 위젯이 들어갑니다.</span></div></div></div><!--
+ KDT · 공통 마무리 CTA (페이지 맨 아래에 쓰는 상담 유도 띠)
+ 넣는 곳: '복구 사례·후기' 페이지 맨 아래 > 코드 위젯. 다른 페이지 끝에도 그대로 쓸 수 있습니다.
+-->
+<style>
+.kdt-band{background:var(--kdt-blue);color:#fff}
+.kdt-band-in{display:flex;justify-content:space-between;align-items:center;gap:32px;padding-top:72px;padding-bottom:72px;flex-wrap:wrap}
+.kdt-band h2{font-size:clamp(24px,2.8vw,34px);font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.kdt-band p{margin-top:8px;color:#C9D5FF;font-size:16px}
+.kdt-band-btns{display:flex;gap:10px;flex-wrap:wrap}
+.kdt-band .kdt-btn--line{border-color:rgba(255,255,255,.4);background:transparent;color:#fff}
+@media (max-width:768px){.kdt-band-in{padding-top:56px;padding-bottom:56px}.kdt-band-btns{width:100%}.kdt-band-btns .kdt-btn{flex:1 1 100%}}
+</style>
+<div class="kdt kdt-band" id="kdtBand">
+  <div class="kdt-wrap kdt-band-in">
+    <div>
+      <h2>비슷한 증상으로 고민 중이신가요?</h2>
+      <p>사진 한 장, 증상 한 줄이면 복구 가능성부터 알려 드립니다. 진단 상담은 무료입니다.</p>
+    </div>
+    <div class="kdt-band-btns">
+      <a class="kdt-btn kdt-btn--signal" href="tel:16707991" data-kdt-tel="phone">전화 상담 <small data-kdt-text="phone">1670-7991</small></a>
+      <a class="kdt-btn kdt-btn--line" href="http://pf.kakao.com/_UxlDuT" data-kdt-href="kakao">카톡으로 사진 보내기</a>
+    </div>
+  </div>
+</div>
+<script>window.KDT_INIT&&window.KDT_INIT(document.getElementById('kdtBand'));</script>
+
+<!--
+ KDT · 푸터 + 플로팅 연락 버튼 (공통)
+ 넣는 곳: 아임웹 디자인 모드 > 푸터 영역 > 코드 위젯 1개 (모든 페이지 공통)
+ ⚠️ 개인정보처리방침 링크: 아임웹 기본 정책 페이지를 실제 업체 정보로 고친 뒤 주소를 맞추세요.
+-->
+<style>
+.kdt-ft{background:#070E24;color:#97A3C2;font-size:14px;padding:72px 0 120px}
+.kdt-ft-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+.kdt-ft-brand b{display:block;color:#fff;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.kdt-ft-brand span{display:block;margin-top:4px;font-family:var(--kdt-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5F6C91}
+.kdt-ft-brand p{margin-top:18px;line-height:1.7}
+.kdt-ft h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:14px}
+.kdt-ft-tel{display:block;font-family:var(--kdt-mono);font-size:28px;font-weight:700;color:#fff;letter-spacing:.01em}
+.kdt-ft-list li{margin-bottom:8px}
+.kdt-ft-list a:hover{color:#fff}
+.kdt-ft-info{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:28px;line-height:1.8}
+.kdt-ft-info span b{color:#C6CEE3;font-weight:600;margin-right:6px}
+.kdt-ft-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;color:#5F6C91}
+.kdt-ft-bottom a{color:#C6CEE3;font-weight:700}
+@media (max-width:1024px){.kdt-ft-top{grid-template-columns:1fr 1fr}.kdt-ft-brand{grid-column:1/-1}}
+@media (max-width:768px){.kdt-ft{padding:56px 0 110px}.kdt-ft-top{grid-template-columns:1fr;gap:32px}}
+
+/* 플로팅: PC는 오른쪽 아래, 모바일은 하단 고정 바 */
+.kdt-float{position:fixed;right:24px;bottom:24px;z-index:950;display:flex;flex-direction:column;gap:10px}
+.kdt-float a{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 12px 28px -12px rgba(11,21,51,.55);transition:transform .2s}
+.kdt-float a:hover{transform:translateY(-2px)}
+.kdt-float svg{width:22px;height:22px;flex:none}
+.kdt-float .kdt-f-tel{background:var(--kdt-signal);color:#fff}
+.kdt-float .kdt-f-kakao{background:#FEE500;color:#191600}
+.kdt-float .kdt-f-diag{background:var(--kdt-ink);color:#fff}
+@media (max-width:768px){
+  .kdt-float{left:0;right:0;bottom:0;flex-direction:row;gap:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--kdt-line);box-shadow:0 -8px 24px -16px rgba(11,21,51,.4)}
+  .kdt-float a{flex:1;justify-content:center;height:52px;border-radius:12px;margin:0 4px;box-shadow:none;font-size:14.5px;padding:0 8px}
+  .kdt-float .kdt-f-diag{display:none}
+}
+</style>
+
+<footer class="kdt kdt-ft">
+  <div class="kdt-wrap">
+    <div class="kdt-ft-top">
+      <div class="kdt-ft-brand">
+        <b>한국데이터복구기술 KDT</b>
+        <span>랜섬웨어복구팀 · Ransomware Recovery Team</span>
+        <p>랜섬웨어 감염 복구와 서버·NAS 기업용 저장장치 복구<br>하드디스크·SSD·스마트폰 일반 데이터복구도 함께 진행합니다.</p>
+      </div>
+      <div>
+        <h4>상담 전화</h4>
+        <a class="kdt-ft-tel" href="tel:01067830972" data-kdt-tel="emergency" data-kdt-text="emergency">010-6783-0972</a>
+        <p style="margin-top:10px">랜섬웨어·서버 24시간 긴급 · KDT 대표번호 <a href="tel:16707991" data-kdt-tel="phone" data-kdt-text="phone" style="color:#fff;font-weight:700">1670-7991</a></p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul class="kdt-ft-list">
+          <li><a href="/service" data-kdt-href="page.service">복구 서비스·비용</a></li>
+          <li><a href="/ransomware" data-kdt-href="page.ransomware">랜섬웨어 복구</a></li>
+          <li><a href="/enterprise" data-kdt-href="page.enterprise">서버·NAS 복구</a></li>
+          <li><a href="/remote" data-kdt-href="page.remote">원격지원</a></li>
+          <li><a href="https://cafe.naver.com/sofesa" data-kdt-href="cafe">네이버카페</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="kdt-ft-info">
+      <span><b>상호</b>한국데이터복구기술</span>
+      <span><b>대표</b>이용규</span>
+      <span><b>사업자등록번호</b>502-23-98917</span>
+      <span><b>본사</b><span data-kdt-text="hqAddress">대구 수성구 지범로 69-3</span></span>
+      <span><b>이메일</b><span data-kdt-text="email">115727@naver.com</span></span>
+    </div>
+    <div class="kdt-ft-bottom">
+      <span>© 한국데이터복구기술 KDT. All rights reserved.</span>
+      <a href="/privacy">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+
+<div class="kdt kdt-float" aria-label="빠른 상담">
+  <a class="kdt-f-tel" href="tel:01067830972" data-kdt-tel="emergency" aria-label="24시간 긴급 상담 전화">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>
+    긴급 상담
+  </a>
+  <a class="kdt-f-kakao" href="http://pf.kakao.com/_UxlDuT" data-kdt-href="kakao" aria-label="카카오톡 상담">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
+    카톡 상담
+  </a>
+  <a class="kdt-f-diag" href="/#kdt-diag" data-kdt-href="page.home" data-kdt-hash="#kdt-diag" aria-label="증상별 예상 비용 확인">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    예상 비용 확인
+  </a>
+</div>
+<script>window.KDT_INIT&&window.KDT_INIT(document.querySelector('.kdt-ft'));window.KDT_INIT&&window.KDT_INIT(document.querySelector('.kdt-float'));
+/* 아임웹 섹션 안에서는 화면 고정이 풀릴 수 있어 떠 있는 버튼을 페이지 맨 바깥(body)으로 옮깁니다 */
+(function(){var f=document.querySelector('.kdt-float');if(f&&f.parentNode!==document.body)document.body.appendChild(f);})();</script>
+
+<script>/* 미리보기: 하위 폴더 링크 보정 */document.querySelectorAll('a[href^="/"]').forEach(function(a){var h=a.getAttribute('href');var m={'/':'index.html','/about':'about.html','/service':'service.html','/cases':'cases.html','/enterprise':'enterprise.html','/ransomware':'ransomware.html','/remote':'remote.html','/contact':'contact.html'};var p=h.split('#');if(m[p[0]]!==undefined)a.setAttribute('href',m[p[0]]+(p[1]?'#'+p[1]:''));});</script>
+</body></html>
